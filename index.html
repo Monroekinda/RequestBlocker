@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Live Requests</title>
+  <style>
+    body {
+      background: #0d0d0d;
+      color: #00ff88;
+      font-family: monospace;
+      padding: 20px;
+    }
+    .event {
+      border-bottom: 1px solid #333;
+      padding: 8px 0;
+    }
+  </style>
+</head>
+<body>
+  <h2>📡 Live Request Channel</h2>
+  <div id="log"></div>
+
+  <script>
+    const log = document.getElementById("log");
+    const ws = new WebSocket("wss://YOUR-WORKER.workers.dev/live");
+
+    ws.onmessage = e => {
+      const data = JSON.parse(e.data);
+      const div = document.createElement("div");
+      div.className = "event";
+      div.textContent = `[${data.time}] ${data.message}`;
+      log.prepend(div);
+    };
+
+    ws.onopen = () => {
+      console.log("Connected to live channel");
+    };
+  </script>
+</body>
+</html>
